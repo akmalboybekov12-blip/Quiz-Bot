@@ -441,11 +441,15 @@ async def handle_answer(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> 
         return
 
     is_correct = choice_index == correct_index
-    await query.answer("To'g'ri!" if is_correct else "Noto'g'ri.")
+    await query.answer()
     if is_correct:
         session["score"] += 1
-
-    feedback = "✅ To'g'ri!" if is_correct else f"❌ Noto'g'ri. To'g'ri javob: {CHOICE_LABELS[correct_index]}) {options[correct_index]}"
+        feedback = "✅ To'g'ri!"
+    else:
+        feedback = (
+            f"❌ Xato. To'g'ri javob: "
+            f"{CHOICE_LABELS[correct_index]}) {options[correct_index]}"
+        )
     await query.edit_message_text(
         f"{prompt}\n\n{feedback}\nNatija: {session['score']}/{question_index + 1}"
     )
